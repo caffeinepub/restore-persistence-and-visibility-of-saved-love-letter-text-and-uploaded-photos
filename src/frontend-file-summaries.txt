@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates all sections of the Valentine's Day website with edit mode toggle and theme provider.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for managing all backend operations with enhanced error handling, data retention via keepPreviousData, retry logic, and stale time configuration to ensure saved content always appears reliably.",
+  "frontend/src/components/HeroSection.tsx": "Hero section displaying the romantic title, subtitle, edit mode toggle, Draft button, and new Go Live button with animated hearts and wine red gradient background.",
+  "frontend/src/components/LoveLetterSection.tsx": "Editable love letter section with localStorage fallback that persists content across sessions, displays last saved version when backend fetch fails, and shows clear warning messages without blanking the UI.",
+  "frontend/src/components/MemoriesSection.tsx": "Photo gallery section with localStorage fallback that persists memories across sessions, rehydrates image references from stored URLs, displays last saved version when backend fetch fails, and includes paste-to-upload functionality with progress indicators.",
+  "frontend/src/components/ReasonsSection.tsx": "Grid layout displaying reasons for love with customizable icons (heart, rose, star) and add functionality in edit mode.",
+  "frontend/src/components/FinalSection.tsx": "Romantic closing section with a heartfelt quote and Valentine's Day message on wine red gradient background, now featuring \"Vkayyy\" as the personal signature instead of \"Maya Angelou\".",
+  "frontend/src/components/Footer.tsx": "Simple footer with copyright notice and caffeine.ai attribution with animated heart icon.",
+  "frontend/src/index.css": "Complete design system with OKLCH color tokens for wine red, cream, and gold palette, custom fonts (Great Vibes script, Playfair Display serif), and fade-in animations.",
+  "frontend/src/lib/lastKnownContent.ts": "Utility module for persisting and restoring Love Letter and Memories data to/from browser localStorage with version control, safe JSON parsing, and ExternalBlob URL rehydration to prevent content loss across sessions.",
+  "frontend/src/lib/draftText.ts": "Utility module for building consolidated draft text from Love Letter, Reasons, and Memories data with structured sections and plain-text formatting for copy/download actions.",
+  "frontend/src/components/DraftDialog.tsx": "Dialog component that displays a consolidated draft view of all user-edited content (Love Letter, Reasons, Memories) with copy-to-clipboard and download-as-txt functionality, including localStorage fallbacks and loading states.",
+  "frontend/src/lib/domainSlug.ts": "Utility module for sanitizing, validating, and generating safe domain slugs that meet the 5-50 character constraint with only lowercase letters, numbers, and hyphens.",
+  "frontend/src/components/PublishDialog.tsx": "Dialog component that handles the publish/go-live flow with optional custom slug input, edit-mode warnings, confirmation steps, and a copyable live URL with toast notifications."
+}

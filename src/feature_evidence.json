@@ -1,0 +1,46 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-resolve-the-deployment-blocking-domain-slug-validation-error-by-ensuring-any-auto-generated-or-user-entered-domain-slug-is-always-5-50-characters-and-contains-only-lowercase-letters-numbers-and-hyphens-no-slashes-apostrophes-or-other-punctuation-so-the-app-can-be-published-live-without-failing-validation",
+      "featureTitle": "Resolve the deployment-blocking domain/slug validation error by ensuring any auto-generated or user-entered domain slug is always 5–50 characters and contains only lowercase letters, numbers, and hyphens (no slashes, apostrophes, or other punctuation), so the app can be published/live without failing validation.",
+      "files": [
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/PublishDialog.tsx",
+        "frontend/src/lib/domainSlug.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-clear-go-live-publish-ux-in-the-hero-area-that-helps-the-user-finish-editing-and-confirms-what-will-be-published-then-shows-the-live-url-current-origin-and-a-one-click-copy-link-action",
+      "featureTitle": "Add a clear “Go live”/“Publish” UX in the hero area that helps the user finish editing and confirms what will be published, then shows the live URL (current origin) and a one-click copy-link action.",
+      "files": [
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/PublishDialog.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

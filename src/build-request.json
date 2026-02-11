@@ -1,0 +1,87 @@
+{
+  "kind": "build_request",
+  "title": "Publish the last edited draft and fix deployment blocking domain slug",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "text": "Resolve the deployment-blocking domain/slug validation error by ensuring any auto-generated or user-entered domain slug is always 5–50 characters and contains only lowercase letters, numbers, and hyphens (no slashes, apostrophes, or other punctuation), so the app can be published/live without failing validation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "Domain add-a-draft-view-that-shows-the-user's-saved/edite must be between 5 and 50 characters and contain only letters, numbers, and hyphens.",
+          "i want the last draft to go live i finished the editings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Publishing no longer fails with the slug/domain validation error shown in the conversation.",
+        "If a proposed slug contains invalid characters (e.g., \"/\" or \"'\"), the app sanitizes it into a valid slug that meets the 5–50 character constraint.",
+        "If sanitization would produce an invalid slug (e.g., too short), the app falls back to a safe default slug that meets the constraints."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Ensure the user’s latest saved edits and uploads are durable across canister upgrades/redeployments by persisting LoveLetter, Reasons, and Memories (including memory captions and blob references) in stable state with proper Motoko upgrade hooks, so the “last draft” remains live after publishing.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "i want the last draft to go live i finished the editings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After an upgrade/redeploy, previously saved Love Letter content, Reasons, and Memories (captions + images via blob references) are still returned by getLoveLetter/getAllReasons/getAllMemories.",
+        "Upgrade logic does not trap when existing state is empty.",
+        "If a migration is required to safely evolve state, it is implemented following the project’s conditional migration policy."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a clear “Go live”/“Publish” UX in the hero area that helps the user finish editing and confirms what will be published, then shows the live URL (current origin) and a one-click copy-link action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "i want the last draft to go live i finished the editings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section includes a publish/go-live action visible to the user.",
+        "When the user clicks publish, the UI prompts for confirmation and reminds the user to exit edit mode if currently editing.",
+        "After confirmation, the UI displays the live URL (based on window.location) and provides a copy-to-clipboard action with English success/error toasts."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services.",
+    "Only generate backend/migration.mo if needed to preserve/upgrade existing state (conditional migration policy).",
+    "Do not modify files under frontend/src/components/ui, frontend/src/hooks/useInternetIdentity.ts/tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx (immutable paths).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding third-party authentication providers beyond Internet Identity.",
+    "Adding real-time features (WebSockets/chat/push notifications).",
+    "Introducing external databases or non-Motoko backend languages."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

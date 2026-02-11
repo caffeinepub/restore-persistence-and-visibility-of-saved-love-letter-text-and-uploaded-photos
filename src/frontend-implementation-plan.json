@@ -1,0 +1,54 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Publish UX + domain slug sanitization to unblock deployment",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Sanitize and validate domain/slug inputs (auto-generated and user-entered) to always meet 5–50 chars and [a-z0-9-] only, with safe fallback to prevent publish validation failures.",
+      "acceptanceCriteria": [
+        "Publishing no longer fails with the slug/domain validation error shown in the conversation.",
+        "If a proposed slug contains invalid characters (e.g., \"/\" or \"'\"), the app sanitizes it into a valid slug that meets the 5–50 character constraint.",
+        "If sanitization would produce an invalid slug (e.g., too short), the app falls back to a safe default slug that meets the constraints."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/domainSlug.ts",
+          "operation": "create",
+          "description": "Create a reusable domain-slug utility (e.g., sanitize/normalize + validate + safe fallback) that enforces: lowercase, only letters/numbers/hyphens, 5–50 chars, trims/collapses hyphens, and provides a deterministic safe default when sanitization cannot yield a valid slug."
+        },
+        {
+          "path": "frontend/src/components/PublishDialog.tsx",
+          "operation": "create",
+          "description": "Implement a publish/go-live dialog that includes an optional domain slug field and always runs values through the slug sanitizer utility before use. Use shadcn-ui dialog/alert-dialog/input/button primitives for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Wire slug sanitization into the hero publish/go-live flow by generating a default slug (e.g., from the current love letter title) and ensuring any displayed/used slug is sanitized and valid (or replaced with a safe default) before the user confirms publishing. Use the new PublishDialog component. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a clear Go live/Publish experience in the hero area with confirmation, edit-mode reminder, and a copyable live URL.",
+      "acceptanceCriteria": [
+        "Hero section includes a publish/go-live action visible to the user.",
+        "When the user clicks publish, the UI prompts for confirmation and reminds the user to exit edit mode if currently editing.",
+        "After confirmation, the UI displays the live URL (based on window.location) and provides a copy-to-clipboard action with English success/error toasts."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PublishDialog.tsx",
+          "operation": "modify",
+          "description": "Add confirmation UX (using shadcn-ui AlertDialog or equivalent) that (1) warns if the app is currently in edit mode, (2) asks for final confirmation, and (3) after confirmation shows the live URL computed from window.location.origin with a one-click copy-to-clipboard action and English sonner toasts for success/error. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add a prominent “Go live”/“Publish” button in the hero CTA row and open the PublishDialog from it; pass isEditMode so the dialog can remind the user to exit edit mode, and ensure the dialog is reachable from the hero without adding new routes. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

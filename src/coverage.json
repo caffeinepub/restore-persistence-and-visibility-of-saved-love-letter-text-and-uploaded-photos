@@ -1,0 +1,65 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T16:20:09.776Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-4",
+        "summary": "Resolve the deployment-blocking domain/slug validation error by ensuring any auto-generated or user-entered domain slug is always 5–50 characters and contains only lowercase letters, numbers, and hyphens (no slashes, apostrophes, or other punctuation), so the app can be published/live without failing validation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/domainSlug.ts",
+          "frontend/src/components/PublishDialog.tsx",
+          "frontend/src/components/HeroSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/domainSlug.ts",
+          "frontend/src/components/PublishDialog.tsx",
+          "frontend/src/components/HeroSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Ensure the user’s latest saved edits and uploads are durable across canister upgrades/redeployments by persisting LoveLetter, Reasons, and Memories (including memory captions and blob references) in stable state with proper Motoko upgrade hooks, so the “last draft” remains live after publishing.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Add a clear “Go live”/“Publish” UX in the hero area that helps the user finish editing and confirms what will be published, then shows the live URL (current origin) and a one-click copy-link action.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/PublishDialog.tsx",
+          "frontend/src/components/HeroSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/PublishDialog.tsx",
+          "frontend/src/components/HeroSection.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/HeroSection.tsx",
+    "frontend/src/components/PublishDialog.tsx",
+    "frontend/src/lib/domainSlug.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

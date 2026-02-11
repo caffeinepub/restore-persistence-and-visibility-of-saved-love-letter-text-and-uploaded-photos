@@ -1,2 +1,3 @@
-# restore-persistence-and-visibility-of-saved-love-letter-text-and-uploaded-photos
-Exported from Caffeine project: Publish the last edited draft and fix deployment blocking domain slug
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

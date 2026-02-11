@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Draft app workflow: user wants to publish the last edited/uploaded draft and make it live.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Deployment fails/blocked due to invalid domain slug format requirements (5-50 chars; only letters, numbers, hyphens)."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-resolve-the-deployment-blocking-domain-slug-validation-error-by-ensuring-any-auto-generated-or-user-entered-domain-slug-is-always-5-50-characters-and-contains-only-lowercase-letters-numbers-and-hyphens-no-slashes-apostrophes-or-other-punctuation-so-the-app-can-be-published-live-without-failing-validation",
+      "title": "Resolve the deployment-blocking domain/slug validation error by ensuring any auto-generated or user-entered domain slug is always 5–50 characters and contains only lowercase letters, numbers, and hyphens (no slashes, apostrophes, or other punctuation), so the app can be published/live without failing validation.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-go-live-publish-ux-in-the-hero-area-that-helps-the-user-finish-editing-and-confirms-what-will-be-published-then-shows-the-live-url-current-origin-and-a-one-click-copy-link-action",
+      "title": "Add a clear “Go live”/“Publish” UX in the hero area that helps the user finish editing and confirms what will be published, then shows the live URL (current origin) and a one-click copy-link action.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Publish the most recent draft (with user edits and uploads) to go live",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Ensure the user’s latest saved edits and uploads are durable across canister upgrades/redeployments by persisting LoveLetter, Reasons, and Memories (including memory captions and blob references) in stable state with proper Motoko upgrade hooks, so the “last draft” remains live after publishing.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Publish the last edited draft and fix deployment blocking domain slug",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
